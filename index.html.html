@@ -1,0 +1,158 @@
+<!doctype html><html lang=pt-BR><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Afogado</title><style>
+body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;background:#f5f7fb;color:#111;padding-bottom:80px}header{position:sticky;top:0;background:#0f766e;color:white;text-align:center;padding:12px;z-index:9}h1{font-size:20px;margin:0}main{padding:10px;max-width:950px;margin:auto}.card{background:white;border:1px solid #ddd;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 1px 5px #0001}h2{font-size:18px;margin:0 0 10px}.sub{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:10px;margin:8px 0}h3{font-size:15px;margin:0 0 8px}.btns{display:flex;flex-wrap:wrap;gap:7px}.op{border:1px solid #ddd;border-radius:999px;background:white;padding:10px 12px;min-height:42px;font-size:14px;flex:1 1 auto}.op.sel{background:#ccfbf1;border-color:#0f766e;color:#0f766e;font-weight:700}.row{display:grid;grid-template-columns:1fr;gap:8px}label{font-size:13px;color:#666;display:block;margin:6px 0 4px}input,textarea{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:10px;padding:11px;font-size:16px}textarea{min-height:90px}#out{min-height:55vh}.dock{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}.dock button,.act{border:0;border-radius:10px;padding:12px;font-weight:700}.g{background:#0f766e;color:white}.c{background:#e5e7eb}.l{background:#fee2e2;color:#b91c1c}@media(min-width:800px){.row{grid-template-columns:1fr 1fr}.op{flex:0 1 auto}.dock{display:none}}</style></head><body>
+<header><h1>Laudo Necroscópico - Afogamento</h1><small>v1 compacta · clicável · medicina legal</small></header><main>
+
+<section class=card><h2>1 - Histórico</h2><div class=btns data-g=hist>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, trata-se de cadáver encontrado em meio líquido, encaminhado para exame necroscópico por requisição da autoridade competente, em contexto de suspeita de morte por afogamento.">Padrão</button>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, o corpo foi encontrado submerso em água doce.">Água doce</button>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, o corpo foi encontrado submerso em água salgada.">Água salgada</button>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, o corpo foi retirado de rio, lago, açude ou outro ambiente natural.">Rio/lago/açude</button>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, o corpo foi retirado de piscina, reservatório ou ambiente aquático artificial.">Piscina/reservatório</button>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, houve tentativa de salvamento e/ou atendimento médico prévio.">Atendimento prévio</button>
+<button class=op onclick=o(this) data-t="Segundo informações encaminhadas, trata-se de morte suspeita, exigindo correlação entre necropsia, local de encontro, investigação policial e exames subsidiários.">Morte suspeita</button>
+<button class=op onclick=o(this) data-t="As informações preliminares disponíveis são escassas, limitando-se aos dados encaminhados pela autoridade requisitante.">Informações escassas</button>
+<button class=op onclick=o(this) data-t="O tempo de permanência em meio líquido não foi informado com precisão.">Tempo desconhecido</button>
+<button class=op onclick=o(this) data-t="Há referência a possível queda acidental em meio líquido.">Queda acidental</button>
+<button class=op onclick=o(this) data-t="Há referência a possível evento suicida em meio líquido, a ser correlacionado com investigação e demais elementos circunstanciais.">Hipótese suicida</button>
+</div><label>Histórico livre</label><textarea id=histLivre></textarea></section>
+
+<section class=card><h2>2 - Características do cadáver</h2><div class=row>
+<div><label>Altura</label><input id=altura></div><div><label>Vestes</label><input id=vestes></div>
+<div><label>Estado de conservação</label><input id=estado></div><div><label>Compleição</label><input id=compleicao></div>
+<div><label>Biotipo</label><input id=biotipo></div><div><label>Sexo</label><input id=sexo></div>
+<div><label>Cor</label><input id=cor></div><div><label>Classificação etária aparente</label><input id=idade></div>
+<div><label>Pelos faciais</label><input id=pelos></div><div><label>Calvície</label><input id=calvicie></div>
+<div><label>Cor dos cabelos</label><input id=cabelos></div><div><label>Cor dos olhos</label><input id=olhos></div>
+</div><div class=btns data-g=cad><button class=op onclick=o(this) data-t="cadáver úmido/molhado ao exame externo">Cadáver úmido</button><button class=op onclick=o(this) data-t="vestes úmidas/molhadas, compatíveis com permanência em meio líquido">Vestes molhadas</button><button class=op onclick=o(this) data-t="presença de areia, lodo, vegetação aquática ou detritos aderidos ao corpo e/ou vestes">Areia/lodo/vegetação</button><button class=op onclick=o(this) data-t="sinais de atendimento médico prévio">Atendimento médico</button></div><label>Descrição livre</label><textarea id=cadLivre></textarea></section>
+
+<section class=card><h2>3 - Cicatrizes e tatuagens</h2><div class=sub data-g=cic data-single=1><h3>Cicatrizes</h3><div class=btns><button class=op onclick=o(this) data-t="ausentes cicatrizes de relevância identificadora">Ausentes</button><button class=op onclick=o(this) data-t="presentes cicatrizes cutâneas">Presentes</button></div></div><textarea id=cicLivre placeholder="Localização, tamanho e características"></textarea><div class=sub data-g=tat data-single=1><h3>Tatuagens</h3><div class=btns><button class=op onclick=o(this) data-t="ausentes tatuagens">Ausentes</button><button class=op onclick=o(this) data-t="presentes tatuagens">Presentes</button></div></div><textarea id=tatLivre placeholder="Descrição das tatuagens"></textarea></section>
+
+<section class=card><h2>4 - Fenômenos cadavéricos</h2><div class=btns data-g=fen>
+<button class=op onclick=o(this) data-t="Algor mortis observado.">Algor</button>
+<button class=op onclick=o(this) data-t="Livores mortis presentes, com distribuição a ser interpretada conforme posição do corpo e eventual movimentação em meio líquido.">Livores</button>
+<button class=op onclick=o(this) data-t="Rigor mortis presente.">Rigor</button>
+<button class=op onclick=o(this) data-t="Sinal de Stenon-Louis presente.">Stenon-Louis</button>
+<button class=op onclick=o(this) data-t="Maceração palmar e plantar presente, compatível com permanência em meio líquido.">Maceração palmo-plantar</button>
+<button class=op onclick=o(this) data-t="Pele anserina observada, achado descrito em cadáveres retirados de meio líquido, sem especificidade absoluta para afogamento vital.">Pele anserina</button>
+<button class=op onclick=o(this) data-t="Ausência de fenômenos transformativos putrefativos evidentes.">Sem putrefação</button>
+<button class=op onclick=o(this) data-t="Mancha verde abdominal presente, compatível com putrefação inicial.">Mancha verde</button>
+<button class=op onclick=o(this) data-t="Enfisema putrefativo presente, com distensão gasosa dos tecidos.">Enfisema putrefativo</button>
+<button class=op onclick=o(this) data-t="Descolamento epidérmico presente, compatível com alteração putrefativa e/ou maceração por permanência em meio líquido.">Descolamento epidérmico</button>
+<button class=op onclick=o(this) data-t="Putrefação avançada, limitando a avaliação macroscópica de sinais clássicos de afogamento.">Putrefação avançada</button>
+</div><textarea id=fenLivre placeholder="Complemento"></textarea></section>
+
+<section class=card><h2>5 - Lesões traumáticas / sinais externos</h2>
+<div class=sub><h3>Sinais externos clássicos</h3><div class=btns data-g=externo>
+<button class=op onclick=o(this) data-t="Presença de cogumelo de espuma em boca e/ou narinas, achado clássico descrito em afogamento, especialmente quando persistente e associado a espuma em vias aéreas.">Cogumelo de espuma</button>
+<button class=op onclick=o(this) data-t="Espuma esbranquiçada ou rósea em boca e narinas.">Espuma oral/nasal</button>
+<button class=op onclick=o(this) data-t="Ausência de cogumelo de espuma em boca e narinas ao exame externo, sem excluir afogamento, especialmente em putrefação, manipulação, remoção ou atendimento prévio.">Sem espuma externa</button>
+<button class=op onclick=o(this) data-t="Cianose de face e extremidades observada.">Cianose</button>
+<button class=op onclick=o(this) data-t="Congestão facial observada.">Congestão facial</button>
+<button class=op onclick=o(this) data-t="Pele anserina observada.">Pele anserina</button>
+<button class=op onclick=o(this) data-t="Maceração palmar e plantar observada.">Maceração</button>
+<button class=op onclick=o(this) data-t="Presença de material arenoso, lodoso ou vegetação aquática em pele, unhas, cabelos e/ou vestes.">Detritos aquáticos</button>
+</div></div>
+<div class=sub><h3>Lesões traumáticas associadas</h3><div class=btns data-g=lesTrauma>
+<button class=op onclick=o(this) data-t="Não foram observadas lesões traumáticas externas evidentes capazes, isoladamente, de justificar o óbito.">Sem lesões letais externas</button>
+<button class=op onclick=o(this) data-t="Escoriações superficiais compatíveis com arrasto, contato com fundo, pedras, vegetação, borda de piscina ou remoção do corpo.">Escoriações de arrasto/contato</button>
+<button class=op onclick=o(this) data-t="Equimoses e escoriações inespecíficas, devendo ser correlacionadas com dinâmica de queda, arrasto, salvamento, remoção e eventual ação de terceiros.">Lesões inespecíficas</button>
+<button class=op onclick=o(this) data-t="Lesões traumáticas externas presentes, necessitando correlação com exame interno, local de encontro, investigação policial e demais elementos periciais.">Trauma a correlacionar</button>
+<button class=op onclick=o(this) data-t="Ausência de lesões de defesa evidentes ao exame externo.">Sem defesa evidente</button>
+</div></div>
+<textarea id=lesLivre placeholder="Descrição livre das lesões"></textarea></section>
+
+<section class=card><h2>6 - Análise interna</h2>
+<div class=sub><h3>A - Cavidade craniana</h3><textarea id=cranio placeholder="Observado"></textarea></div>
+<div class=sub><h3>B - Vias aéreas e pescoço</h3><div class=btns data-g=vias>
+<button class=op onclick=o(this) data-t="Presença de espuma fina, esbranquiçada ou rósea em laringe, traqueia e/ou brônquios principais.">Espuma em vias aéreas</button>
+<button class=op onclick=o(this) data-t="Presença de líquido aquoso/espumoso no interior das vias aéreas.">Líquido em vias aéreas</button>
+<button class=op onclick=o(this) data-t="Presença de material estranho em vias aéreas, como areia, lodo, vegetação aquática ou detritos, quando observado.">Detritos em vias aéreas</button>
+<button class=op onclick=o(this) data-t="Ausência de corpo estranho obstrutivo em vias aéreas superiores.">Sem corpo estranho</button>
+<button class=op onclick=o(this) data-t="Mucosa laríngea e traqueal congesta.">Mucosa congesta</button>
+</div><textarea id=viasLivre placeholder="Observado"></textarea></div>
+<div class=sub><h3>C - Cavidade torácica / pulmões</h3><div class=btns data-g=pulmoes>
+<button class=op onclick=o(this) data-t="Pulmões volumosos, aumentados de volume, pesados, congestos e edemaciados.">Pulmões volumosos/pesados</button>
+<button class=op onclick=o(this) data-t="À secção pulmonar, observada saída de abundante líquido espumoso e/ou sanguinolento.">Líquido espumoso ao corte</button>
+<button class=op onclick=o(this) data-t="Enfisema aquoso pulmonar, caracterizado por pulmões hiperdistendidos, pesados, edemaciados e com saída de líquido espumoso ao corte.">Enfisema aquoso</button>
+<button class=op onclick=o(this) data-t="Manchas de Paltauf observadas, correspondentes a áreas hemorrágicas subpleurais maiores e mais pálidas, classicamente descritas em afogamento.">Manchas de Paltauf</button>
+<button class=op onclick=o(this) data-t="Petéquias subpleurais/viscerais observadas, achado inespecífico que deve ser interpretado em conjunto com os demais sinais.">Petéquias subpleurais</button>
+<button class=op onclick=o(this) data-t="Ausência de tromboembolismo pulmonar macroscópico no tronco pulmonar e ramos principais avaliados.">Sem TEP macroscópico</button>
+</div><textarea id=pulmLivre placeholder="Observado"></textarea></div>
+<div class=sub><h3>D - Coração, abdome e demais órgãos</h3><div class=btns data-g=orgaos>
+<button class=op onclick=o(this) data-t="Órgãos internos congestos.">Órgãos congestos</button>
+<button class=op onclick=o(this) data-t="Estômago contendo líquido, achado que pode ocorrer em submersão/afogamento, devendo ser interpretado com cautela.">Líquido no estômago</button>
+<button class=op onclick=o(this) data-t="Presença de água/líquido no estômago e duodeno, achado complementar classicamente descrito em afogamento, porém não isoladamente diagnóstico.">Líquido estômago/duodeno</button>
+<button class=op onclick=o(this) data-t="Ausência de lesões traumáticas internas macroscópicas letais.">Sem lesões internas letais</button>
+</div><textarea id=orgLivre placeholder="Observado"></textarea></div>
+<textarea id=intLivre placeholder="Complemento livre da análise interna"></textarea></section>
+
+<section class=card><h2>7 - Exames subsidiários</h2><div class=btns data-g=exames>
+<button class=op onclick=o(this) data-t="exame radiológico solicitado/realizado">Radiológico</button>
+<button class=op onclick=o(this) data-t="exame toxicológico solicitado">Toxicológico</button>
+<button class=op onclick=o(this) data-t="exame de alcoolemia solicitado">Alcoolemia</button>
+<button class=op onclick=o(this) data-t="exame de DNA solicitado, quando pertinente">DNA</button>
+<button class=op onclick=o(this) data-t="exame anatomopatológico/histopatológico solicitado">Anatomopatológico</button>
+<button class=op onclick=o(this) data-t="pesquisa de diatomáceas solicitada, quando disponível e tecnicamente indicada, com interpretação cautelosa e correlacionada ao contexto pericial">Pesquisa de diatomáceas</button>
+<button class=op onclick=o(this) data-t="coleta de conteúdo gástrico, quando pertinente">Conteúdo gástrico</button>
+<button class=op onclick=o(this) data-t="coleta de fragmentos pulmonares para exame complementar">Fragmentos pulmonares</button>
+<button class=op onclick=o(this) data-t="coleta de sangue, urina ou fragmento hepático para toxicologia, conforme disponibilidade e rotina institucional">Amostras toxicológicas</button>
+</div><textarea id=exLivre></textarea></section>
+
+<section class=card><h2>8 - Discussão e conclusão</h2><div class=btns data-g=disc>
+<button class=op onclick=o(this) data-t="O conjunto dos achados necroscópicos, incluindo sinais externos e internos compatíveis com submersão, alterações pulmonares congestivo-edematosas e presença de espuma/líquido em vias aéreas quando observados, é compatível com morte por afogamento, devendo ser correlacionado com local de encontro do corpo, investigação policial e exames subsidiários.">Conclusão padrão</button>
+<button class=op onclick=o(this) data-t="A causa médica da morte é compatível com asfixia mecânica por submersão/afogamento.">Asfixia por submersão</button>
+<button class=op onclick=o(this) data-t="Os achados macroscópicos são compatíveis com permanência em meio líquido, porém a conclusão de afogamento vital depende da integração entre necropsia, contexto de encontro do corpo, investigação e exames subsidiários.">Submersão x afogamento</button>
+<button class=op onclick=o(this) data-t="Em razão do estado de putrefação, a avaliação de sinais clássicos de afogamento encontra-se limitada, devendo a conclusão ser formulada com as devidas ressalvas periciais.">Ressalva putrefação</button>
+<button class=op onclick=o(this) data-t="Não foram identificadas lesões traumáticas macroscópicas letais capazes, isoladamente, de justificar o óbito, ressalvada a correlação com exames subsidiários e investigação.">Sem trauma letal</button>
+<button class=op onclick=o(this) data-t="A definição da natureza jurídica do evento, incluindo hipótese acidental, suicida ou homicida, depende da integração dos achados necroscópicos com local de encontro, investigação policial e demais elementos circunstanciais.">Natureza jurídica</button>
+</div><textarea id=discLivre></textarea><input id=causa placeholder="Causa médica da morte"></section>
+
+<section class=card><h2>9 - Respostas aos quesitos</h2>
+<div class=sub><h3>Qual a causa médica da morte?</h3><textarea id=q1 placeholder="Ex.: Asfixia mecânica por submersão/afogamento."></textarea></div>
+<div class=sub><h3>Qual o instrumento ou meio causador da morte?</h3><textarea id=q2 placeholder="Ex.: Meio líquido/submersão em meio aquoso."></textarea></div>
+<div class=sub><h3>A morte foi produzida com o emprego de veneno, fogo, explosivo, tortura, asfixia ou outro meio insidioso ou cruel, ou se podia resultar perigo comum? (Resposta especificada)</h3><div class=btns data-g=q3 data-single=1><button class=op onclick=o(this) data-t="Sim, por asfixia mecânica decorrente de submersão em meio líquido, conforme achados descritos neste laudo.">Sim, asfixia</button><button class=op onclick=o(this) data-t="Não foram observados elementos necroscópicos suficientes para caracterizar emprego de veneno, fogo, explosivo, tortura ou outro meio insidioso ou cruel, além da asfixia mecânica por submersão descrita, ressalvada a correlação com os demais elementos investigativos.">Padrão com ressalva</button><button class=op onclick=o(this) data-t="A resposta depende de correlação com investigação policial, local de encontro do corpo, exames subsidiários e demais elementos periciais.">Prejudicada</button></div><textarea id=q3livre placeholder="Resposta especificada / complemento livre"></textarea></div>
+<div class=sub><h3>A morte resultou de inobservância de regra técnica de profissão, arte ou ofício? (Resposta especificada)</h3><div class=btns data-g=q4 data-single=1><button class=op onclick=o(this) data-t="Não há elementos necroscópicos suficientes para afirmar que a morte resultou de inobservância de regra técnica de profissão, arte ou ofício, ressalvada a análise do conjunto probatório.">Resposta padrão negativa</button><button class=op onclick=o(this) data-t="A resposta depende de correlação com documentos, investigação e demais elementos externos ao exame necroscópico.">Depende de documentos</button><button class=op onclick=o(this) data-t="Sim, conforme elementos descritos e especificação no corpo do laudo.">Sim</button></div><textarea id=q4livre placeholder="Resposta especificada / complemento livre"></textarea></div>
+<div class=sub><h3>A morte resultou de lesão corporal, perturbação funcional ou doença capaz de ter sido ocasionada em acidente de trabalho? (Resposta especificada)</h3><div class=btns data-g=q5 data-single=1><button class=op onclick=o(this) data-t="Não há elementos necroscópicos suficientes para afirmar relação com acidente de trabalho, ressalvada a correlação com investigação, documentos laborais, prontuários e demais elementos externos ao exame necroscópico.">Resposta padrão negativa</button><button class=op onclick=o(this) data-t="A resposta depende de correlação com o contexto ocupacional, investigação, documentos laborais e demais elementos periciais.">Depende de contexto ocupacional</button><button class=op onclick=o(this) data-t="Sim, conforme elementos descritos e especificação no corpo do laudo.">Sim</button></div><textarea id=q5livre placeholder="Resposta especificada / complemento livre"></textarea></div>
+</section>
+
+<section class=card id=laudo><h2>Laudo gerado</h2><textarea id=out></textarea><div><button class="act g" onclick=gerar()>Gerar laudo</button> <button class="act c" onclick=copiar()>Copiar</button> <button class="act l" onclick=limpar()>Limpar</button></div><div id=status></div></section>
+</main><div class=dock><button class=g onclick=gerar()>Gerar</button><button class=c onclick=copiar()>Copiar</button><button class=l onclick=limpar()>Limpar</button></div>
+
+<script>
+function o(b){let g=b.closest('[data-g]');if(g&&g.dataset.single==='1')g.querySelectorAll('.op').forEach(x=>{if(x!==b)x.classList.remove('sel')});b.classList.toggle('sel');return false}
+function v(id){return(document.getElementById(id)?.value||'').trim()}function s(t){return!t?'':/[.;:]$/.test(t.trim())?t.trim():t.trim()+'.'}function sel(g){let box=document.querySelector('[data-g="'+g+'"]');return box?[...box.querySelectorAll('.op.sel')].map(b=>b.dataset.t):[]}function bullets(a,f){return a.length?a.map(x=>'- '+x+'.').join('\n'):f}
+function car(){let campos=[['Altura','altura'],['Vestes','vestes'],['Estado de conservação','estado'],['Compleição','compleicao'],['Biotipo','biotipo'],['Sexo','sexo'],['Cor','cor'],['Classificação etária aparente','idade'],['Pelos faciais','pelos'],['Calvície','calvicie'],['Cor dos cabelos','cabelos'],['Cor dos olhos','olhos']];let o=[];campos.forEach(([r,i])=>{if(v(i))o.push('- '+r+': '+v(i)+'.')});sel('cad').forEach(x=>o.push('- '+x+'.'));if(v('cadLivre'))o.push('- '+s(v('cadLivre')));return o.length?o.join('\n'):'- [Preencher características do cadáver].'}
+function cic(){return bullets(sel('cic'),'- Cicatrizes: [preencher].')+(v('cicLivre')?'\n- '+s(v('cicLivre')):'')+'\n'+bullets(sel('tat'),'- Tatuagens: [preencher].')+(v('tatLivre')?'\n- '+s(v('tatLivre')):'')}
+function fen(){return 'Os fenômenos cadavéricos são modificações que ocorrem no cadáver em decorrência da cessação total e permanente de todas as funções vitais do corpo humano. De acordo com as análises realizadas, foi possível identificar:\n'+bullets(sel('fen'),'- [Preencher fenômenos cadavéricos].')+(v('fenLivre')?'\n- '+s(v('fenLivre')):'')}
+function les(){let ext=sel('externo'),tr=sel('lesTrauma');let t='Ao exame externo, os sinais relacionados à submersão/afogamento foram avaliados de forma sistemática. ';if(ext.length)t+='Foram assinalados: '+ext.join(' ')+' Esses achados devem ser interpretados em conjunto com os achados internos, o estado de conservação do cadáver, o local de encontro e a possibilidade de manipulação, salvamento ou putrefação.';else t+='[Preencher sinais externos de submersão/afogamento].';if(tr.length)t+='\n\nQuanto às lesões traumáticas externas, foram assinalados: '+tr.join(' ')+' Tais lesões devem ser analisadas quanto à vitalidade, morfologia, distribuição anatômica e possível relação com queda, arrasto, remoção, salvamento ou ação de terceiros.';if(v('lesLivre'))t+='\n\n'+s(v('lesLivre'));return t}
+function interna(){let cran='A) Cavidade craniana: abertura por incisão bimastoidea/coronal, craniotomia e avaliação de meninges, espaços subdural/subaracnóideo, encéfalo e base craniana. Observado: '+(v('cranio')?s(v('cranio')):'[preencher].');let vias='B) Vias aéreas e pescoço: abertura e inspeção de laringe, traqueia e brônquios principais. ';if(sel('vias').length)vias+='Achados: '+sel('vias').join('; ')+'. ';vias+='Observado: '+(v('viasLivre')?s(v('viasLivre')):'[preencher].');let pul='C) Cavidade torácica e pulmões: abertura torácica, ressecção do plastrão esternal e avaliação sistemática dos pulmões e cavidades pleurais. ';if(sel('pulmoes').length)pul+='Achados: '+sel('pulmoes').join('; ')+'. ';pul+='Observado: '+(v('pulmLivre')?s(v('pulmLivre')):'[preencher].');let org='D) Coração, abdome e demais órgãos: exame sistematizado das vísceras. ';if(sel('orgaos').length)org+='Achados: '+sel('orgaos').join('; ')+'. ';org+='Observado: '+(v('orgLivre')?s(v('orgLivre')):'[preencher].');return cran+'\n\n'+vias+'\n\n'+pul+'\n\n'+org+(v('intLivre')?'\n\n'+s(v('intLivre')):'')}
+function ques(){let causa=v('q1')||v('causa')||'[preencher causa médica da morte]';let inst=v('q2')||'Meio líquido/submersão em meio aquoso';let q3=v('q3livre')||sel('q3')[0]||'[preencher resposta especificada]';let q4=v('q4livre')||sel('q4')[0]||'[preencher resposta especificada]';let q5=v('q5livre')||sel('q5')[0]||'[preencher resposta especificada]';return 'Qual a causa médica da morte?\nResposta: '+s(causa)+'\n\nQual o instrumento ou meio causador da morte?\nResposta: '+s(inst)+'\n\nA morte foi produzida com o emprego de veneno, fogo, explosivo, tortura, asfixia ou outro meio insidioso ou cruel, ou se podia resultar perigo comum? (Resposta especificada)\nResposta: '+s(q3)+'\n\nA morte resultou de inobservância de regra técnica de profissão, arte ou ofício? (Resposta especificada)\nResposta: '+s(q4)+'\n\nA morte resultou de lesão corporal, perturbação funcional ou doença capaz de ter sido ocasionada em acidente de trabalho? (Resposta especificada)\nResposta: '+s(q5)}
+function gerar(){let hist=bullets(sel('hist'),'- [Preencher histórico].')+(v('histLivre')?'\n- '+s(v('histLivre')):'');let ex=bullets(sel('exames'),'- [Preencher exames subsidiários].')+(v('exLivre')?'\n- '+s(v('exLivre')):'');let disc=(sel('disc').length?sel('disc').join('\n\n'):'[Preencher discussão e conclusão].')+(v('discLivre')?'\n\n'+s(v('discLivre')):'')+(v('causa')?'\n\nCausa médica da morte: '+s(v('causa')):'');let txt=`1 - HISTÓRICO
+${hist}
+
+2 - CARACTERÍSTICAS DO CADÁVER
+${car()}
+
+3 - CICATRIZES E TATUAGENS
+${cic()}
+
+4 - FENÔMENOS CADAVÉRICOS
+${fen()}
+
+5 - LESÕES TRAUMÁTICAS / SINAIS EXTERNOS
+${les()}
+
+6 - ANÁLISE INTERNA
+${interna()}
+
+7 - EXAMES SUBSIDIÁRIOS
+${ex}
+
+8 - DISCUSSÃO E CONCLUSÃO
+${disc}
+
+9 - RESPOSTAS AOS QUESITOS
+${ques()}`;document.getElementById('out').value=txt;document.getElementById('status').textContent='Laudo gerado.';document.getElementById('laudo').scrollIntoView({behavior:'smooth'})}
+async function copiar(){let t=document.getElementById('out').value;if(!t){document.getElementById('status').textContent='Gere o laudo antes.';return}try{await navigator.clipboard.writeText(t);document.getElementById('status').textContent='Copiado.'}catch(e){let ta=document.getElementById('out');ta.focus();ta.select();document.execCommand('copy')}}
+function limpar(){document.querySelectorAll('.op.sel').forEach(b=>b.classList.remove('sel'));document.querySelectorAll('input,textarea').forEach(e=>e.value='');document.getElementById('status').textContent='Campos limpos.'}
+</script></body></html>
